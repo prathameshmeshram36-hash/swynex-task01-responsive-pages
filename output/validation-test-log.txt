@@ -1,0 +1,30 @@
+SWYNEX TECHNOLOGIES - WEB DEVELOPMENT INTERNSHIP (TASK 01)
+VALIDATION TEST LOG (SYNTHETIC PRACTICE DATA ONLY)
+Generated UTC: 2026-12-25 12:39:49 UTC
+================================================================
+
+[T01] Normal Input (practice-data.csv: 24 rows, mock-input.json: 24 rows)
+  Expected: 24/24 valid, 0 errors
+  Observed: 24/24 valid, 0 errors -> PASS
+
+[T02a] Empty Input (0 rows)
+  Observed: 0/0 valid, 1 error(s)
+    - row=0 field=dataset: Dataset is empty (0 records supplied).
+
+[T02b] Missing Required Fields (2 synthetic rows)
+  Observed: 0/2 valid, 5 error(s)
+    - row=1 field=duration_min: Missing required value for 'duration_min' (not silently replaced).
+    - row=1 field=available_slot: Missing required value for 'available_slot' (not silently replaced).
+    - row=2 field=service_id: Missing required value for 'service_id' (not silently replaced).
+    - row=2 field=name: Missing required value for 'name' (not silently replaced).
+    - row=2 field=price: Missing required value for 'price' (not silently replaced).
+
+[T03] Constraint Violations (2 synthetic rows)
+  Observed: 0/2 valid, 7 error(s)
+    - row=1 field=duration_min: Invalid duration_min '0' (must be integer 1..480).
+    - row=1 field=price: Invalid price '-50' (must be >= 0).
+    - row=1 field=available_slot: Invalid available_slot '25:99' (expected 24-hour HH:MM).
+    - row=2 field=service_id: Duplicate service_id 'SERVICE-0001'.
+    - row=2 field=duration_min: Invalid duration_min '-15' (must be integer 1..480).
+    - row=2 field=price: Invalid price 'abc' (must be >= 0).
+    - row=2 field=available_slot: Invalid available_slot '9:00am' (expected 24-hour HH:MM).

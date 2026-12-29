@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,All 24 records from practice-data.csv pass validation with 0 errors and match mock-input.json,24/24 valid; 0 errors; JSON match verified (0 mismatches),PASS,validation-test-log.txt [T01] + index.html Catalog & Validator views (SERVICE-0001..SERVICE-0024)
+T02,Missing or empty input,Reject empty dataset and flag missing required fields explicitly without silent replacement,Empty dataset: 1 error; Blank-field rows: 5 errors caught (0 silently filled),PASS,validation-test-log.txt [T02] + index.html button 'Load T02: Missing / Empty Input'
+T03,Constraint violation,"Reject duplicate service_id, non-positive duration_min, negative/non-numeric price, invalid HH:MM available_slot",0/2 valid; 7 constraint errors caught,PASS,validation-test-log.txt [T03] + index.html button 'Load T03: Constraint Violation'

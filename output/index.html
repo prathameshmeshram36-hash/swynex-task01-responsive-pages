@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swynex Service Booking — Responsive Accessible Pages (Task 01)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --navy: #0b2545;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.12);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Skip link for keyboard accessibility */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--navy);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      z-index: 1000;
+      font-weight: 600;
+      border-radius: 0 0 var(--radius-sm) 0;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 0;
+      outline: 3px solid #facc15;
+      outline-offset: -3px;
+    }
+
+    :focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Synthetic banner */
+    .synthetic-banner {
+      background: var(--navy);
+      color: #f8fafc;
+      font-size: 0.85rem;
+      padding: 0.45rem 0;
+    }
+    .synthetic-banner .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .badge-blue {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy), var(--primary));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      line-height: 1.15;
+      color: var(--navy);
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      min-height: 42px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover {
+      background: var(--surface-alt);
+      color: var(--navy);
+    }
+    .nav-btn[aria-current="page"] {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    /* Main layout */
+    main {
+      flex: 1;
+      padding: 1.5rem 0 2.5rem;
+    }
+
+    .page-section {
+      display: none;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #0b2545 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .hero-card h1 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      line-height: 1.2;
+    }
+    .hero-card p {
+      margin: 0;
+      color: #dbeafe;
+      max-width: 65ch;
+      font-size: 0.95rem;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 0.2rem;
+    }
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Controls Bar */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      color: var(--text);
+      min-height: 42px;
+      width: 100%;
+    }
+    .field textarea {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      min-height: 140px;
+      resize: vertical;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.9rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.55rem 0.95rem;
+      min-height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn:hover {
+      background: var(--surface-alt);
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.82rem;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .segmented button {
+      border: 0;
+      border-radius: 0;
+      min-height: 38px;
+      padding: 0.35rem 0.85rem;
+      background: #fff;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .segmented button[aria-pressed="true"] {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    /* Service Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .service-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #93c5fd;
+    }
+    .service-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .service-id {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .service-title {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+    .meta-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.75rem;
+      margin: 0;
+    }
+    .meta-list dt {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .meta-list dd {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Accessible Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    thead th {
+      background: var(--surface-alt);
+      color: var(--navy);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    th.num, td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+    .sort-btn {
+      appearance: none;
+      background: none;
+      border: 0;
+      font: inherit;
+      font-weight: 700;
+      color: inherit;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* Alerts / Status Boxes */
+    .alert {
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+      font-size: 0.92rem;
+    }
+    .alert-success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #065f46;
+    }
+    .alert-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #991b1b;
+    }
+    .alert-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: #92400e;
+    }
+    .alert-info {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    /* Detail view */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 820px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .spec-box {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      background: var(--surface-alt);
+    }
+    .spec-box .label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .spec-box .val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 0.15rem;
+      font-family: var(--font);
+    }
+    .mono {
+      font-family: var(--mono);
+    }
+
+    /* Workflow steps */
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+    .step-card {
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+      background: var(--surface);
+    }
+    .step-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .step-card h3 {
+      margin: 0.2rem 0 0.35rem;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      margin: 0.5rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      font-size: 0.9rem;
+    }
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.15rem;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .muted { color: var(--text-muted); }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: min(360px, calc(100vw - 2rem));
+    }
+    .toast {
+      background: var(--navy);
+      color: #fff;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border-soft);
+      padding: 1.25rem 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero-card {
+        padding: 1.15rem;
+      }
+      .nav-btn {
+        padding: 0.45rem 0.65rem;
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="synthetic-banner" role="note" aria-label="Synthetic data notice">
+    <div class="container">
+      <span><strong>Swynex Web Development Internship — Task 01:</strong> Simulated service booking project using synthetic practice data only.</span>
+      <span class="badge badge-light">Synthetic Data · Offline-Ready · No Real PII</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#services" data-nav="services">
+        <div class="brand-mark" aria-hidden="true">SW</div>
+        <div>
+          <div class="brand-title">Swynex Service Booking</div>
+          <div class="brand-sub">Responsive &amp; Accessible Service Pages</div>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><button type="button" class="nav-btn" data-nav="services" aria-current="page">Services Catalog</button></li>
+          <li><button type="button" class="nav-btn" data-nav="detail">Service Detail</button></li>
+          <li><button type="button" class="nav-btn" data-nav="validator">Validation &amp; Tests</button></li>
+          <li><button type="button" class="nav-btn" data-nav="docs">Workflow &amp; Docs</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- PAGE 1: SERVICES CATALOG -->
+    <section id="page-services" class="page-section active" aria-labelledby="heading-services">
+      <div class="hero-card">
+        <div>
+          <h1 id="heading-services">Available Service Catalog</h1>
+          <p>Browse, filter, sort, and inspect all 24 supplied synthetic records from <code>practice-data.csv</code>. Every field name and unit is preserved as documented — missing values are never silently replaced.</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" data-nav="validator">Run Validation Tests</button>
+        </div>
+      </div>
+
+      <div id="dataset-alert" hidden></div>
+
+      <div class="kpi-grid" aria-label="Catalog summary metrics">
+        <div class="kpi-card">
+          <div class="kpi-label">Loaded Records</div>
+          <div class="kpi-value" id="kpi-total">24</div>
+          <div class="kpi-sub" id="kpi-visible">24 shown after filters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Service Names</div>
+          <div class="kpi-value" id="kpi-categories">3</div>
+          <div class="kpi-sub">Sample A, B, C (synthetic)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Duration Range</div>
+          <div class="kpi-value" id="kpi-duration">16–85 min</div>
+          <div class="kpi-sub" id="kpi-duration-avg">Avg 51.9 min</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Price Range</div>
+          <div class="kpi-value" id="kpi-price">81–433</div>
+          <div class="kpi-sub" id="kpi-price-avg">Synthetic units (avg 247.1)</div>
+        </div>
+      </div>
+
+      <div class="panel" role="search" aria-label="Filter and sort services">
+        <div class="controls-grid">
+          <div class="field">
+            <label for="filter-search">Search ID or name</label>
+            <input id="filter-search" type="search" placeholder="e.g. SERVICE-0001 or Sample A" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="filter-name">Service name</label>
+            <select id="filter-name">
+              <option value="all">All names</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-slot">Available slot</label>
+            <select id="filter-slot">
+              <option value="all">All slots</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sort-by">Sort by</label>
+            <select id="sort-by">
+              <option value="service_id:asc">service_id (A → Z)</option>
+              <option value="service_id:desc">service_id (Z → A)</option>
+              <option value="price:asc">price (Low → High)</option>
+              <option value="price:desc">price (High → Low)</option>
+              <option value="duration_min:asc">duration_min (Short → Long)</option>
+              <option value="duration_min:desc">duration_min (Long → Short)</option>
+              <option value="available_slot:asc">available_slot (Earliest)</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar-row">
+          <div class="muted" id="results-count" aria-live="polite">Showing 24 of 24 synthetic service records</div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-sm" id="btn-reset-filters">Reset filters</button>
+            <div class="segmented" role="group" aria-label="Catalog layout view">
+              <button type="button" id="view-cards" aria-pressed="true">Cards</button>
+              <button type="button" id="view-table" aria-pressed="false">Table</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="catalog-container"></div>
+    </section>
+
+    <!-- PAGE 2: SERVICE DETAIL & SIMULATED BOOKING -->
+    <section id="page-detail" class="page-section" aria-labelledby="heading-detail">
+      <div class="toolbar-row" style="margin-top:0; padding-top:0; border-top:0; margin-bottom:1rem;">
+        <button type="button" class="btn" data-nav="services">← Back to Catalog</button>
+        <div class="btn-group">
+          <button type="button" class="btn btn-sm" id="btn-prev-service">← Previous</button>
+          <button type="button" class="btn btn-sm" id="btn-next-service">Next →</button>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <article class="panel" id="detail-card" aria-labelledby="heading-detail">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+            <span class="badge badge-blue mono" id="detail-id">SERVICE-0001</span>
+            <span class="badge badge-warn">Synthetic Practice Record</span>
+          </div>
+          <h1 id="heading-detail" style="margin:0.65rem 0 0.25rem; color:var(--navy);">Sample A</h1>
+          <p class="muted" style="margin:0;">Structured service record rendered directly from the supplied dataset without modifying original field names or units.</p>
+
+          <div class="spec-grid">
+            <div class="spec-box">
+              <div class="label">service_id</div>
+              <div class="val mono" id="spec-id">SERVICE-0001</div>
+            </div>
+            <div class="spec-box">
+              <div class="label">name</div>
+              <div class="val" id="spec-name">Sample A</div>
+            </div>
+            <div class="spec-box">
+              <div class="label">duration_min</div>
+              <div class="val" id="spec-duration">84 min</div>
+            </div>
+            <div class="spec-box">
+              <div class="label">price (synthetic unit)</div>
+              <div class="val" id="spec-price">306</div>
+            </div>
+            <div class="spec-box">
+              <div class="label">available_slot (HH:MM)</div>
+              <div class="val" id="spec-slot">11:00</div>
+            </div>
+          </div>
+
+          <div class="alert alert-info" style="margin-bottom:0;">
+            <strong>Data Dictionary Note:</strong> <code>price</code> has no currency specified in <code>data-dictionary.csv</code>, so it is displayed as synthetic numeric units rather than assuming USD, INR, or EUR.
+          </div>
+        </article>
+
+        <div class="panel">
+          <h2 style="margin:0 0 0.4rem; font-size:1.15rem; color:var(--navy);">Simulated Slot Reservation</h2>
+          <p class="muted" style="margin:0 0 0.9rem; font-size:0.88rem;">Local browser simulation only. Do <strong>not</strong> enter real names, emails, passwords, or payment details.</p>
+
+          <form id="booking-form" novalidate>
+            <div class="field" style="margin-bottom:0.75rem;">
+              <label for="booking-ref">Synthetic Reference Label (optional)</label>
+              <input id="booking-ref" type="text" placeholder="e.g. DEMO-USER-01" maxlength="40" />
+            </div>
+            <div class="field" style="margin-bottom:0.75rem;">
+              <label for="booking-slot">Confirm Slot</label>
+              <input id="booking-slot" type="text" readonly />
+            </div>
+            <div class="field" style="margin-bottom:0.9rem;">
+              <label for="booking-notes">Notes (synthetic only)</label>
+              <input id="booking-notes" type="text" placeholder="e.g. Accessibility check test" maxlength="80" />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Reserve Simulated Slot</button>
+          </form>
+
+          <div id="booking-feedback" style="margin-top:0.85rem;"></div>
+
+          <div style="margin-top:1.1rem; padding-top:0.9rem; border-top:1px solid var(--border-soft);">
+            <h3 style="margin:0 0 0.5rem; font-size:0.95rem; color:var(--navy);">Active Simulated Holds (<span id="holds-count">0</span>)</h3>
+            <div id="holds-list" class="muted" style="font-size:0.85rem;">No simulated reservations yet.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: VALIDATION & TESTS -->
+    <section id="page-validator" class="page-section" aria-labelledby="heading-validator">
+      <div class="hero-card">
+        <div>
+          <h1 id="heading-validator">Validation &amp; Test Suite</h1>
+          <p>Verify normal input, missing/empty input, and constraint violations against documented rules. Run the built-in cases or paste/upload custom CSV or JSON data.</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btn-run-all-tests">Run All 3 Cases</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 0.45rem; font-size:1.1rem; color:var(--navy);">1. Documented Input Constraints</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type / Unit</th>
+                <th>Validation Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">service_id</td><td>Text identifier</td><td>Required, non-empty, unique across records (preserve exact text)</td></tr>
+              <tr><td class="mono">name</td><td>Text label</td><td>Required, non-empty (fictional practice value)</td></tr>
+              <tr><td class="mono">duration_min</td><td>Integer (minutes)</td><td>Required integer strictly greater than 0 (<code>1–480</code> reasonable bound check)</td></tr>
+              <tr><td class="mono">price</td><td>Number (synthetic unit)</td><td>Required non-negative number (<code>&gt;= 0</code>); no silent fallback if blank</td></tr>
+              <tr><td class="mono">available_slot</td><td>Time string (<code>HH:MM</code>)</td><td>Required valid 24-hour clock format (<code>00:00–23:59</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 0.45rem; font-size:1.1rem; color:var(--navy);">2. Quick Validation Scenarios (Expected vs. Observed)</h2>
+        <div class="btn-group" style="margin-bottom:0.9rem;">
+          <button type="button" class="btn btn-sm" id="btn-test-t01">Load T01: Normal (24 records)</button>
+          <button type="button" class="btn btn-sm" id="btn-test-t02">Load T02: Missing / Empty Input</button>
+          <button type="button" class="btn btn-sm" id="btn-test-t03">Load T03: Constraint Violation</button>
+          <button type="button" class="btn btn-sm" id="btn-restore-original">Restore Original CSV</button>
+        </div>
+
+        <div id="validation-summary"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>test_id</th>
+                <th>test_case</th>
+                <th>expected</th>
+                <th>observed</th>
+                <th>pass_fail</th>
+                <th>evidence</th>
+              </tr>
+            </thead>
+            <tbody id="validation-table-body"></tbody>
+          </table>
+        </div>
+
+        <div id="validation-details" style="margin-top:1rem;"></div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 0.45rem; font-size:1.1rem; color:var(--navy);">3. Custom CSV / JSON Import Tester</h2>
+        <p class="muted" style="margin:0 0 0.75rem; font-size:0.88rem;">Load your own CSV or JSON file (or paste text below) to apply the exact same validator and preview valid records in the Catalog.</p>
+        <div class="field" style="margin-bottom:0.75rem;">
+          <label for="import-file">Upload CSV or JSON file (optional)</label>
+          <input id="import-file" type="file" accept=".csv,.json,text/csv,application/json" />
+        </div>
+        <div class="field" style="margin-bottom:0.75rem;">
+          <label for="import-text">Or paste CSV / JSON input</label>
+          <textarea id="import-text" placeholder="service_id,name,duration_min,price,available_slot&#10;SERVICE-9001,Sample X,45,150,10:00"></textarea>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btn-validate-custom">Validate &amp; Preview Input</button>
+          <button type="button" class="btn" id="btn-apply-custom">Apply to Catalog (Keep Errors Flagged)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: WORKFLOW & DOCUMENTATION -->
+    <section id="page-docs" class="page-section" aria-labelledby="heading-docs">
+      <div class="hero-card">
+        <div>
+          <h1 id="heading-docs">Original-to-Output Workflow &amp; Documentation</h1>
+          <p>Complete reference for reproducing this submission: input dictionary, workflow steps, assumptions, limitations, and checklist verification.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 0.4rem; font-size:1.1rem; color:var(--navy);">Original-to-Output Workflow</h2>
+        <div class="workflow-steps">
+          <div class="step-card">
+            <div class="step-num">Step 1 · Inspect</div>
+            <h3>Read Source Files</h3>
+            <p>Verified <code>practice-data.csv</code> (24 rows, 5 fields) matches <code>mock-input.json</code> with 0 mismatches, and reviewed <code>data-dictionary.csv</code>.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">Step 2 · Design</div>
+            <h3>Accessible UI</h3>
+            <p>Built a responsive multi-view HTML/CSS/JS site with semantic landmarks, skip link, keyboard focus, ARIA live updates, and WCAG AA+ contrast.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">Step 3 · Validate</div>
+            <h3>Strict Rule Checks</h3>
+            <p>Implemented non-silent validation for required fields, numeric units, unique IDs, and 24-hour <code>HH:MM</code> slots across T01–T03.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">Step 4 · Package</div>
+            <h3>Submission Bundle</h3>
+            <p>Exported <code>index.html</code>, completed <code>validation-results.csv</code>, <code>README.md</code>, and <code>validation-test-log.txt</code> alongside originals.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 0.5rem; font-size:1.1rem; color:var(--navy);">Data Dictionary (From <code>data-dictionary.csv</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>field</th>
+                <th>example</th>
+                <th>meaning_or_unit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">service_id</td><td class="mono">SERVICE-0001</td><td>Synthetic identifier; preserve as text</td></tr>
+              <tr><td class="mono">name</td><td>Sample A</td><td>Name; fictional practice value</td></tr>
+              <tr><td class="mono">duration_min</td><td class="num">84</td><td>Duration min; fictional practice value</td></tr>
+              <tr><td class="mono">price</td><td class="num">306</td><td>Price; fictional practice value</td></tr>
+              <tr><td class="mono">available_slot</td><td class="mono">11:00</td><td>Available slot; fictional practice value</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 0.45rem; font-size:1.1rem; color:var(--navy);">Assumptions &amp; Limitations</h2>
+        <ul style="margin:0.25rem 0 0; padding-left:1.25rem; display:grid; gap:0.4rem;">
+          <li><strong>Synthetic practice data:</strong> All 24 records (<code>SERVICE-0001</code> to <code>SERVICE-0024</code>) are fictional and clearly labeled synthetic.</li>
+          <li><strong>Currency not assumed:</strong> Because <code>data-dictionary.csv</code> does not assign a currency unit to <code>price</code>, values are displayed as raw synthetic price units.</li>
+          <li><strong>Missing values never silently replaced:</strong> Blank or malformed fields trigger explicit validation errors instead of default fills like <code>0</code> or <code>"N/A"</code>.</li>
+          <li><strong>No backend or real booking persistence:</strong> Simulated slot reservations are held in browser memory only and reset on reload; no real accounts, API keys, or external servers are used.</li>
+          <li><strong>Zero external network dependencies:</strong> Works completely offline by opening <code>index.html</code> directly in any modern browser.</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 0.4rem; font-size:1.1rem; color:var(--navy);">Interactive Submission Checklist</h2>
+        <p class="muted" style="margin:0 0 0.5rem; font-size:0.86rem;">Mirrors <code>submission-checklist.pdf</code> for quick reviewer sign-off.</p>
+        <ul class="checklist">
+          <li><input type="checkbox" id="chk1" checked /><label for="chk1">Pages built and responsive across mobile, tablet, and desktop viewports.</label></li>
+          <li><input type="checkbox" id="chk2" checked /><label for="chk2">Working files open cleanly; input and output files are clearly separated and identifiable.</label></li>
+          <li><input type="checkbox" id="chk3" checked /><label for="chk3">README documents tools, steps, assumptions, setup, and limitations.</label></li>
+          <li><input type="checkbox" id="chk4" checked /><label for="chk4">Accessible service pages demonstrated from supplied 24-record synthetic data.</label></li>
+          <li><input type="checkbox" id="chk5" checked /><label for="chk5">Three validation cases (T01 normal, T02 missing/empty, T03 constraint violation) recorded with expected, observed, and evidence.</label></li>
+          <li><input type="checkbox" id="chk6" checked /><label for="chk6">Zero passwords, API keys, or real personal/customer records included; sample data labeled synthetic.</label></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Swynex Technologies — Web Development Internship · Curriculum V2 / Task 01</span>
+      <span>Synthetic Practice Data · No Real Personal Information</span>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Original 24 supplied records from practice-data.csv / mock-input.json (synthetic)
+      const ORIGINAL_DATA = [
+        { service_id: "SERVICE-0001", name: "Sample A", duration_min: 84, price: 306, available_slot: "11:00" },
+        { service_id: "SERVICE-0002", name: "Sample B", duration_min: 16, price: 374, available_slot: "11:00" },
+        { service_id: "SERVICE-0003", name: "Sample C", duration_min: 19, price: 375, available_slot: "09:00" },
+        { service_id: "SERVICE-0004", name: "Sample B", duration_min: 73, price: 117, available_slot: "15:30" },
+        { service_id: "SERVICE-0005", name: "Sample C", duration_min: 29, price: 290, available_slot: "11:00" },
+        { service_id: "SERVICE-0006", name: "Sample C", duration_min: 51, price: 125, available_slot: "11:00" },
+        { service_id: "SERVICE-0007", name: "Sample C", duration_min: 78, price: 321, available_slot: "11:00" },
+        { service_id: "SERVICE-0008", name: "Sample C", duration_min: 61, price: 246, available_slot: "11:00" },
+        { service_id: "SERVICE-0009", name: "Sample A", duration_min: 81, price: 101, available_slot: "11:00" },
+        { service_id: "SERVICE-0010", name: "Sample B", duration_min: 54, price: 185, available_slot: "15:30" },
+        { service_id: "SERVICE-0011", name: "Sample C", duration_min: 22, price: 166, available_slot: "15:30" },
+        { service_id: "SERVICE-0012", name: "Sample C", duration_min: 24, price: 400, available_slot: "11:00" },
+        { service_id: "SERVICE-0013", name: "Sample C", duration_min: 85, price: 433, available_slot: "09:00" },
+        { service_id: "SERVICE-0014", name: "Sample B", duration_min: 73, price: 132, available_slot: "11:00" },
+        { service_id: "SERVICE-0015", name: "Sample C", duration_min: 65, price: 233, available_slot: "09:00" },
+        { service_id: "SERVICE-0016", name: "Sample C", duration_min: 41, price: 122, available_slot: "15:30" },
+        { service_id: "SERVICE-0017", name: "Sample C", duration_min: 74, price: 138, available_slot: "11:00" },
+        { service_id: "SERVICE-0018", name: "Sample A", duration_min: 18, price: 401, available_slot: "15:30" },
+        { service_id: "SERVICE-0019", name: "Sample B", duration_min: 66, price: 81, available_slot: "15:30" },
+        { service_id: "SERVICE-0020", name: "Sample A", duration_min: 58, price: 174, available_slot: "15:30" },
+        { service_id: "SERVICE-0021", name: "Sample C", duration_min: 70, price: 342, available_slot: "15:30" },
+        { service_id: "SERVICE-0022", name: "Sample A", duration_min: 33, price: 380, available_slot: "11:00" },
+        { service_id: "SERVICE-0023", name: "Sample B", duration_min: 25, price: 281, available_slot: "09:00" },
+        { service_id: "SERVICE-0024", name: "Sample A", duration_min: 45, price: 207, available_slot: "15:30" }
+      ];
+
+      // Synthetic validation test payloads
+      const TEST_T02_MISSING = [
+        { service_id: "SERVICE-9001", name: "Sample A", duration_min: "", price: 150, available_slot: "" },
+        { service_id: "", name: "", duration_min: 30, price: "", available_slot: "11:00" }
+      ];
+
+      const TEST_T03_INVALID = [
+        { service_id: "SERVICE-0001", name: "Sample A", duration_min: 0, price: -50, available_slot: "25:99" },
+        { service_id: "SERVICE-0001", name: "Sample B", duration_min: -15, price: "abc", available_slot: "9:00am" }
+      ];
+
+      const REQUIRED_FIELDS = ["service_id", "name", "duration_min", "price", "available_slot"];
+      const SLOT_REGEX = /^([01]\d|2[0-3]):([0-5]\d)$/;
+
+      const state = {
+        page: "services",
+        records: ORIGINAL_DATA.map(r => Object.assign({}, r)),
+        datasetLabel: "practice-data.csv (24 synthetic records)",
+        lastValidation: null,
+        viewMode: "cards",
+        selectedId: "SERVICE-0001",
+        filters: { search: "", name: "all", slot: "all", sort: "service_id:asc" },
+        holds: [],
+        testResults: []
+      };
+
+      // DOM helpers
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      function escapeHtml(val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function announce(msg) {
+        const region = $("#live-region");
+        region.textContent = "";
+        setTimeout(() => { region.textContent = msg; }, 20);
+      }
+
+      function showToast(msg) {
+        const wrap = $("#toast-region");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => el.remove(), 3400);
+      }
+
+      // Strict validator — never silently replaces missing values
+      function validateDataset(rows) {
+        const errors = [];
+        const validRows = [];
+        const seenIds = new Set();
+
+        if (!Array.isArray(rows) || rows.length === 0) {
+          errors.push({
+            row: 0,
+            field: "dataset",
+            message: "Dataset is empty (0 records supplied). At least 1 valid service record is required."
+          });
+          return { ok: false, totalRows: 0, validRows: [], errors };
+        }
+
+        rows.forEach((raw, idx) => {
+          const rowNum = idx + 1;
+          const rowErrors = [];
+
+          if (!raw || typeof raw !== "object") {
+            errors.push({ row: rowNum, field: "row", message: "Row is not a valid object." });
+            return;
+          }
+
+          REQUIRED_FIELDS.forEach((f) => {
+            if (!(f in raw) || raw[f] === null || raw[f] === undefined || String(raw[f]).trim() === "") {
+              rowErrors.push({ row: rowNum, field: f, message: `Missing required value for '${f}' (not silently replaced).` });
+            }
+          });
+
+          const idStr = raw.service_id !== undefined && raw.service_id !== null ? String(raw.service_id).trim() : "";
+          if (idStr) {
+            if (seenIds.has(idStr)) {
+              rowErrors.push({ row: rowNum, field: "service_id", message: `Duplicate service_id '${idStr}'.` });
+            } else {
+              seenIds.add(idStr);
+            }
+          }
+
+          if (raw.duration_min !== undefined && raw.duration_min !== null && String(raw.duration_min).trim() !== "") {
+            const durNum = Number(raw.duration_min);
+            if (!Number.isFinite(durNum) || !Number.isInteger(durNum) || durNum <= 0 || durNum > 480) {
+              rowErrors.push({ row: rowNum, field: "duration_min", message: `Invalid duration_min '${raw.duration_min}' (must be an integer between 1 and 480).` });
+            }
+          }
+
+          if (raw.price !== undefined && raw.price !== null && String(raw.price).trim() !== "") {
+            const priceNum = Number(raw.price);
+            if (!Number.isFinite(priceNum) || priceNum < 0) {
+              rowErrors.push({ row: rowNum, field: "price", message: `Invalid price '${raw.price}' (must be a non-negative number).` });
+            }
+          }
+
+          if (raw.available_slot !== undefined && raw.available_slot !== null && String(raw.available_slot).trim() !== "") {
+            const slotStr = String(raw.available_slot).trim();
+            if (!SLOT_REGEX.test(slotStr)) {
+              rowErrors.push({ row: rowNum, field: "available_slot", message: `Invalid available_slot '${slotStr}' (expected 24-hour HH:MM).` });
+            }
+          }
+
+          if (rowErrors.length > 0) {
+            errors.push(...rowErrors);
+          } else {
+            validRows.push({
+              service_id: idStr,
+              name: String(raw.name).trim(),
+              duration_min: Number(raw.duration_min),
+              price: Number(raw.price),
+              available_slot: String(raw.available_slot).trim()
+            });
+          }
+        });
+
+        return {
+          ok: errors.length === 0,
+          totalRows: rows.length,
+          validRows,
+          errors
+        };
+      }
+
+      // Simple CSV parser (handles quoted commas)
+      function parseCsv(text) {
+        const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(l => l.trim() !== "");
+        if (lines.length === 0) return [];
+        const splitLine = (line) => {
+          const out = [];
+          let cur = "", inQ = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') {
+              if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+              else inQ = !inQ;
+            } else if (ch === "," && !inQ) {
+              out.push(cur.trim());
+              cur = "";
+            } else {
+              cur += ch;
+            }
+          }
+          out.push(cur.trim());
+          return out;
+        };
+        const headers = splitLine(lines[0]);
+        return lines.slice(1).map(line => {
+          const cols = splitLine(line);
+          const obj = {};
+          headers.forEach((h, i) => { obj[h] = cols[i] !== undefined ? cols[i] : ""; });
+          return obj;
+        });
+      }
+
+      // Navigation
+      function navigate(pageName, selectedId) {
+        state.page = pageName;
+        if (selectedId) state.selectedId = selectedId;
+
+        $$(".page-section").forEach(sec => sec.classList.remove("active"));
+        const target = $(`#page-${pageName}`);
+        if (target) target.classList.add("active");
+
+        $$(".nav-btn").forEach(btn => {
+          if (btn.dataset.nav === pageName) btn.setAttribute("aria-current", "page");
+          else btn.removeAttribute("aria-current");
+        });
+
+        if (pageName === "services") renderCatalog();
+        if (pageName === "detail") renderDetail();
+        if (pageName === "validator") renderValidationTable();
+
+        $("#main-content").focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        announce(`Switched to ${pageName} view`);
+      }
+
+      // Filter population
+      function populateFilterOptions() {
+        const nameSel = $("#filter-name");
+        const slotSel = $("#filter-slot");
+        const prevName = state.filters.name;
+        const prevSlot = state.filters.slot;
+
+        const names = Array.from(new Set(state.records.map(r => r.name))).sort();
+        const slots = Array.from(new Set(state.records.map(r => r.available_slot))).sort();
+
+        nameSel.innerHTML = `<option value="all">All names (${names.length})</option>` +
+          names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+        slotSel.innerHTML = `<option value="all">All slots (${slots.length})</option>` +
+          slots.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+
+        nameSel.value = names.includes(prevName) ? prevName : "all";
+        slotSel.value = slots.includes(prevSlot) ? prevSlot : "all";
+        state.filters.name = nameSel.value;
+        state.filters.slot = slotSel.value;
+      }
+
+      function getFilteredRecords() {
+        const q = state.filters.search.trim().toLowerCase();
+        const [sortField, sortDir] = state.filters.sort.split(":");
+
+        const list = state.records.filter(r => {
+          const matchQ = !q || r.service_id.toLowerCase().includes(q) || r.name.toLowerCase().includes(q) || r.available_slot.toLowerCase().includes(q);
+          const matchName = state.filters.name === "all" || r.name === state.filters.name;
+          const matchSlot = state.filters.slot === "all" || r.available_slot === state.filters.slot;
+          return matchQ && matchName && matchSlot;
+        });
+
+        list.sort((a, b) => {
+          let av = a[sortField], bv = b[sortField];
+          if (sortField === "duration_min" || sortField === "price") {
+            av = Number(av); bv = Number(bv);
+            return sortDir === "asc" ? av - bv : bv - av;
+          }
+          const cmp = String(av).localeCompare(String(bv), undefined, { numeric: true });
+          return sortDir === "asc" ? cmp : -cmp;
+        });
+
+        return list;
+      }
+
+      function renderKPIs(filtered) {
+        $("#kpi-total").textContent = String(state.records.length);
+        $("#kpi-visible").textContent = `${filtered.length} shown after filters`;
+
+        const names = new Set(state.records.map(r => r.name));
+        $("#kpi-categories").textContent = String(names.size);
+
+        if (state.records.length > 0) {
+          const durs = state.records.map(r => Number(r.duration_min)).filter(Number.isFinite);
+          const prices = state.records.map(r => Number(r.price)).filter(Number.isFinite);
+          if (durs.length) {
+            const avgD = durs.reduce((a, b) => a + b, 0) / durs.length;
+            $("#kpi-duration").textContent = `${Math.min(...durs)}–${Math.max(...durs)} min`;
+            $("#kpi-duration-avg").textContent = `Avg ${avgD.toFixed(1)} min`;
+          }
+          if (prices.length) {
+            const avgP = prices.reduce((a, b) => a + b, 0) / prices.length;
+            $("#kpi-price").textContent = `${Math.min(...prices)}–${Math.max(...prices)}`;
+            $("#kpi-price-avg").textContent = `Synthetic units (avg ${avgP.toFixed(1)})`;
+          }
+        } else {
+          $("#kpi-duration").textContent = "—";
+          $("#kpi-duration-avg").textContent = "No valid records";
+          $("#kpi-price").textContent = "—";
+          $("#kpi-price-avg").textContent = "No valid records";
+        }
+      }
+
+      function renderCatalog() {
+        const filtered = getFilteredRecords();
+        renderKPIs(filtered);
+
+        const alertEl = $("#dataset-alert");
+        if (state.lastValidation && !state.lastValidation.ok) {
+          alertEl.hidden = false;
+          alertEl.className = "alert alert-warn";
+          alertEl.setAttribute("role", "alert");
+          alertEl.innerHTML = `<strong>Validation Notice:</strong> Active dataset <code>${escapeHtml(state.datasetLabel)}</code> has ${state.lastValidation.errors.length} issue(s). Invalid rows are flagged in the <button type="button" class="btn btn-sm" id="inline-goto-val">Validation &amp; Tests</button> view — nothing was silently replaced.`;
+          const gotoBtn = $("#inline-goto-val");
+          if (gotoBtn) gotoBtn.addEventListener("click", () => navigate("validator"));
+        } else {
+          alertEl.hidden = true;
+          alertEl.innerHTML = "";
+        }
+
+        $("#results-count").textContent = `Showing ${filtered.length} of ${state.records.length} synthetic service records`;
+
+        const container = $("#catalog-container");
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <h2 style="margin:0 0 0.35rem; color:var(--navy);">No matching services found</h2>
+              <p style="margin:0 0 0.9rem;">Try clearing your search or filters, or restore the original 24 synthetic records.</p>
+              <button type="button" class="btn btn-primary" id="empty-reset">Reset filters</button>
+            </div>`;
+          const btn = $("#empty-reset");
+          if (btn) btn.addEventListener("click", resetFilters);
+          return;
+        }
+
+        if (state.viewMode === "cards") {
+          container.innerHTML = `<div class="cards-grid">` + filtered.map(r => `
+            <article class="service-card" aria-label="Service ${escapeHtml(r.service_id)} ${escapeHtml(r.name)}">
+              <div class="service-card-top">
+                <span class="service-id">${escapeHtml(r.service_id)}</span>
+                <span class="badge badge-blue">Slot ${escapeHtml(r.available_slot)}</span>
+              </div>
+              <h2 class="service-title">${escapeHtml(r.name)}</h2>
+              <dl class="meta-list">
+                <div>
+                  <dt>duration_min</dt>
+                  <dd>${escapeHtml(r.duration_min)} min</dd>
+                </div>
+                <div>
+                  <dt>price (unit)</dt>
+                  <dd>${escapeHtml(r.price)}</dd>
+                </div>
+              </dl>
+              <button type="button" class="btn btn-primary btn-sm" data-open-detail="${escapeHtml(r.service_id)}" aria-label="View details and simulate booking for ${escapeHtml(r.service_id)}">View Details &amp; Slot</button>
+            </article>
+          `).join("") + `</div>`;
+        } else {
+          container.innerHTML = `
+            <div class="table-wrap">
+              <table>
+                <caption class="sr-only">Synthetic service records</caption>
+                <thead>
+                  <tr>
+                    <th>service_id</th>
+                    <th>name</th>
+                    <th class="num">duration_min</th>
+                    <th class="num">price (unit)</th>
+                    <th>available_slot</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtered.map(r => `
+                    <tr>
+                      <td class="mono">${escapeHtml(r.service_id)}</td>
+                      <td><strong>${escapeHtml(r.name)}</strong></td>
+                      <td class="num">${escapeHtml(r.duration_min)}</td>
+                      <td class="num">${escapeHtml(r.price)}</td>
+                      <td class="mono">${escapeHtml(r.available_slot)}</td>
+                      <td><button type="button" class="btn btn-sm" data-open-detail="${escapeHtml(r.service_id)}">Inspect</button></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>`;
+        }
+
+        $$("[data-open-detail]").forEach(btn => {
+          btn.addEventListener("click", () => navigate("detail", btn.dataset.openDetail));
+        });
+      }
+
+      function renderDetail() {
+        const list = state.records.length > 0 ? state.records : ORIGINAL_DATA;
+        let idx = list.findIndex(r => r.service_id === state.selectedId);
+        if (idx === -1) {
+          idx = 0;
+          state.selectedId = list[0].service_id;
+        }
+        const rec = list[idx];
+
+        $("#detail-id").textContent = rec.service_id;
+        $("#heading-detail").textContent = rec.name;
+        $("#spec-id").textContent = rec.service_id;
+        $("#spec-name").textContent = rec.name;
+        $("#spec-duration").textContent = `${rec.duration_min} min`;
+        $("#spec-price").textContent = `${rec.price}`;
+        $("#spec-slot").textContent = rec.available_slot;
+        $("#booking-slot").value = rec.available_slot;
+        $("#booking-feedback").innerHTML = "";
+
+        $("#btn-prev-service").disabled = list.length <= 1;
+        $("#btn-next-service").disabled = list.length <= 1;
+        $("#btn-prev-service").onclick = () => {
+          const prev = (idx - 1 + list.length) % list.length;
+          navigate("detail", list[prev].service_id);
+        };
+        $("#btn-next-service").onclick = () => {
+          const next = (idx + 1) % list.length;
+          navigate("detail", list[next].service_id);
+        };
+
+        renderHolds();
+      }
+
+      function renderHolds() {
+        $("#holds-count").textContent = String(state.holds.length);
+        const box = $("#holds-list");
+        if (state.holds.length === 0) {
+          box.innerHTML = "No simulated reservations yet.";
+          return;
+        }
+        box.innerHTML = state.holds.map(h => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding:0.5rem; margin-bottom:0.4rem; background:var(--surface-alt); border-radius:6px; border:1px solid var(--border-soft);">
+            <div>
+              <strong class="mono">${escapeHtml(h.service_id)}</strong> (${escapeHtml(h.name)}) · Slot <strong>${escapeHtml(h.slot)}</strong><br>
+              <span class="muted">Ref: ${escapeHtml(h.ref)}</span>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" data-cancel-hold="${escapeHtml(h.id)}">Remove</button>
+          </div>
+        `).join("");
+
+        $$("[data-cancel-hold]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.holds = state.holds.filter(h => h.id !== btn.dataset.cancelHold);
+            renderHolds();
+            showToast("Simulated reservation removed.");
+          });
+        });
+      }
+
+      function runStandardTestSuite() {
+        const t01 = validateDataset(ORIGINAL_DATA);
+        const t02Empty = validateDataset([]);
+        const t02Missing = validateDataset(TEST_T02_MISSING);
+        const t03 = validateDataset(TEST_T03_INVALID);
+
+        state.testResults = [
+          {
+            test_id: "T01",
+            test_case: "Normal input (practice-data.csv)",
+            expected: "All 24 records pass with 0 errors and render in catalog",
+            observed: `${t01.validRows.length}/24 valid; ${t01.errors.length} error(s)`,
+            pass_fail: t01.ok && t01.validRows.length === 24 ? "PASS" : "FAIL",
+            evidence: "Loaded SERVICE-0001..SERVICE-0024; 3 names (Sample A/B/C), 3 slots (09:00/11:00/15:30)"
+          },
+          {
+            test_id: "T02",
+            test_case: "Missing or empty input",
+            expected: "Reject empty dataset and flag blank fields without silently replacing values",
+            observed: `Empty: ${t02Empty.errors.length} error; Blank rows: ${t02Missing.errors.length} error(s)`,
+            pass_fail: !t02Empty.ok && !t02Missing.ok && t02Missing.errors.length >= 4 ? "PASS" : "FAIL",
+            evidence: `Empty msg: "${t02Empty.errors[0].message}". Blank fields flagged explicitly: duration_min, available_slot, service_id, name, price.`
+          },
+          {
+            test_id: "T03",
+            test_case: "Constraint violation",
+            expected: "Reject duplicate ID, non-positive duration, negative/non-numeric price, invalid HH:MM slot",
+            observed: `${t03.validRows.length}/2 valid; ${t03.errors.length} error(s) caught`,
+            pass_fail: !t03.ok && t03.validRows.length === 0 && t03.errors.length >= 6 ? "PASS" : "FAIL",
+            evidence: `Caught duplicate SERVICE-0001, duration_min=0/-15, price=-50/'abc', slot='25:99'/'9:00am'.`
+          }
+        ];
+
+        renderValidationTable();
+        showToast("Ran T01, T02, and T03 validation checks.");
+      }
+
+      function renderValidationTable() {
+        if (state.testResults.length === 0) runStandardTestSuite();
+        const tbody = $("#validation-table-body");
+        tbody.innerHTML = state.testResults.map(t => `
+          <tr>
+            <td class="mono"><strong>${escapeHtml(t.test_id)}</strong></td>
+            <td>${escapeHtml(t.test_case)}</td>
+            <td>${escapeHtml(t.expected)}</td>
+            <td>${escapeHtml(t.observed)}</td>
+            <td><span class="badge ${t.pass_fail === "PASS" ? "badge-success" : "badge-danger"}">${escapeHtml(t.pass_fail)}</span></td>
+            <td style="font-size:0.84rem;">${escapeHtml(t.evidence)}</td>
+          </tr>
+        `).join("");
+      }
+
+      function showValidationDetail(label, result) {
+        state.lastValidation = result;
+        const summary = $("#validation-summary");
+        const details = $("#validation-details");
+
+        if (result.ok) {
+          summary.innerHTML = `<div class="alert alert-success" role="status"><strong>${escapeHtml(label)}: PASS</strong> — ${result.validRows.length} of ${result.totalRows} record(s) passed all documented rules with 0 errors.</div>`;
+          details.innerHTML = "";
+        } else {
+          summary.innerHTML = `<div class="alert alert-danger" role="alert"><strong>${escapeHtml(label)}: FLAGGED (${result.errors.length} error(s))</strong> — ${result.validRows.length} valid, ${result.totalRows - result.validRows.length} invalid record(s). No missing values were silently replaced.</div>`;
+          details.innerHTML = `
+            <h3 style="margin:0 0 0.45rem; font-size:0.96rem; color:var(--danger);">Detailed Validation Errors</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Row</th><th>Field</th><th>Error Message</th></tr></thead>
+                <tbody>
+                  ${result.errors.map(e => `
+                    <tr>
+                      <td class="mono">${e.row === 0 ? "—" : e.row}</td>
+                      <td class="mono">${escapeHtml(e.field)}</td>
+                      <td>${escapeHtml(e.message)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>`;
+        }
+      }
+
+      function resetFilters() {
+        state.filters = { search: "", name: "all", slot: "all", sort: "service_id:asc" };
+        $("#filter-search").value = "";
+        $("#filter-name").value = "all";
+        $("#filter-slot").value = "all";
+        $("#sort-by").value = "service_id:asc";
+        renderCatalog();
+        announce("Filters reset");
+      }
+
+      // Wire events
+      $$("[data-nav]").forEach(el => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          navigate(el.dataset.nav);
+        });
+      });
+
+      $("#filter-search").addEventListener("input", (e) => { state.filters.search = e.target.value; renderCatalog(); });
+      $("#filter-name").addEventListener("change", (e) => { state.filters.name = e.target.value; renderCatalog(); });
+      $("#filter-slot").addEventListener("change", (e) => { state.filters.slot = e.target.value; renderCatalog(); });
+      $("#sort-by").addEventListener("change", (e) => { state.filters.sort = e.target.value; renderCatalog(); });
+      $("#btn-reset-filters").addEventListener("click", resetFilters);
+
+      $("#view-cards").addEventListener("click", () => {
+        state.viewMode = "cards";
+        $("#view-cards").setAttribute("aria-pressed", "true");
+        $("#view-table").setAttribute("aria-pressed", "false");
+        renderCatalog();
+      });
+      $("#view-table").addEventListener("click", () => {
+        state.viewMode = "table";
+        $("#view-table").setAttribute("aria-pressed", "true");
+        $("#view-cards").setAttribute("aria-pressed", "false");
+        renderCatalog();
+      });
+
+      $("#booking-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const ref = $("#booking-ref").value.trim() || `DEMO-${String(state.holds.length + 1).padStart(2, "0")}`;
+        const slot = $("#booking-slot").value;
+        const notes = $("#booking-notes").value.trim();
+        const rec = state.records.find(r => r.service_id === state.selectedId) || ORIGINAL_DATA[0];
+
+        const hold = {
+          id: `${Date.now()}-${Math.random().toString(16).slice(2, 6)}`,
+          service_id: rec.service_id,
+          name: rec.name,
+          slot,
+          ref,
+          notes
+        };
+        state.holds.unshift(hold);
+        $("#booking-feedback").innerHTML = `<div class="alert alert-success" role="status">Simulated slot reserved for <strong>${escapeHtml(rec.service_id)}</strong> at <strong>${escapeHtml(slot)}</strong> (ref: <code>${escapeHtml(ref)}</code>). Local demo only.</div>`;
+        $("#booking-ref").value = "";
+        $("#booking-notes").value = "";
+        renderHolds();
+        showToast(`Simulated reservation created for ${rec.service_id}.`);
+      });
+
+      $("#btn-run-all-tests").addEventListener("click", runStandardTestSuite);
+
+      $("#btn-test-t01").addEventListener("click", () => {
+        const res = validateDataset(ORIGINAL_DATA);
+        showValidationDetail("T01 Normal Input", res);
+        state.records = res.validRows;
+        state.datasetLabel = "practice-data.csv (24 synthetic records)";
+        populateFilterOptions();
+        renderKPIs(getFilteredRecords());
+      });
+
+      $("#btn-test-t02").addEventListener("click", () => {
+        const res = validateDataset(TEST_T02_MISSING);
+        showValidationDetail("T02 Missing / Empty Input", res);
+        $("#import-text").value = JSON.stringify(TEST_T02_MISSING, null, 2);
+      });
+
+      $("#btn-test-t03").addEventListener("click", () => {
+        const res = validateDataset(TEST_T03_INVALID);
+        showValidationDetail("T03 Constraint Violation", res);
+        $("#import-text").value = JSON.stringify(TEST_T03_INVALID, null, 2);
+      });
+
+      $("#btn-restore-original").addEventListener("click", () => {
+        state.records = ORIGINAL_DATA.map(r => Object.assign({}, r));
+        state.datasetLabel = "practice-data.csv (24 synthetic records)";
+        const res = validateDataset(state.records);
+        showValidationDetail("Restored Original Input", res);
+        populateFilterOptions();
+        renderCatalog();
+        showToast("Original 24 synthetic records restored.");
+      });
+
+      $("#import-file").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          $("#import-text").value = String(reader.result || "");
+          showToast(`Loaded ${file.name} into editor.`);
+        };
+        reader.readAsText(file);
+      });
+
+      function parseImportText() {
+        const raw = $("#import-text").value.trim();
+        if (!raw) return [];
+        if (raw.startsWith("[") || raw.startsWith("{")) {
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [parsed];
+        }
+        return parseCsv(raw);
+      }
+
+      $("#btn-validate-custom").addEventListener("click", () => {
+        try {
+          const rows = parseImportText();
+          const res = validateDataset(rows);
+          showValidationDetail("Custom Import Validation", res);
+        } catch (err) {
+          showValidationDetail("Custom Import Parse Error", {
+            ok: false,
+            totalRows: 0,
+            validRows: [],
+            errors: [{ row: 0, field: "syntax", message: `Could not parse input: ${err.message}` }]
+          });
+        }
+      });
+
+      $("#btn-apply-custom").addEventListener("click", () => {
+        try {
+          const rows = parseImportText();
+          const res = validateDataset(rows);
+          showValidationDetail("Custom Import Applied", res);
+          state.records = res.validRows;
+          state.datasetLabel = "Custom pasted/uploaded input";
+          populateFilterOptions();
+          navigate("services");
+        } catch (err) {
+          showValidationDetail("Custom Import Parse Error", {
+            ok: false,
+            totalRows: 0,
+            validRows: [],
+            errors: [{ row: 0, field: "syntax", message: `Could not parse input: ${err.message}` }]
+          });
+        }
+      });
+
+      // Init
+      populateFilterOptions();
+      runStandardTestSuite();
+      showValidationDetail("T01 Normal Input", validateDataset(ORIGINAL_DATA));
+      renderCatalog();
+    })();
+  </script>
+</body>
+</html>
